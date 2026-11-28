@@ -4,8 +4,9 @@ const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 
 if (!projectToken) {
 	if (process.env.NODE_ENV === "development") {
-		throw new Error(
-			"NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
+		// Warn, not throw: a throw here breaks every page in dev for anyone without PostHog keys.
+		console.warn(
+			"NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This warning stops appearing once NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
 		);
 	}
 } else {

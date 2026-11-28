@@ -9,7 +9,7 @@ export type Project = {
 	stack: string[];
 	liveUrl?: string;
 	githubUrl?: string;
-	image?: string;
+	images?: string[];
 };
 
 export const siteConfig = {
@@ -147,7 +147,7 @@ export const siteConfig = {
 			stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Resend"],
 			liveUrl: "https://hetzner.thegoated.dev/",
 			githubUrl: "https://github.com/TheGoatedDev/Hetzner-Cloud-Radar",
-			image: "/projects/hetzner-cloud-radar.png",
+			images: ["/projects/hetzner-cloud-radar.png"],
 		},
 		{
 			id: "flexcloud",
@@ -167,6 +167,10 @@ export const siteConfig = {
 				"CloudNativePG",
 				"Pulumi",
 				"Stripe",
+			],
+			images: [
+				"/projects/flexcloud-database.png",
+				"/projects/flexcloud-databases.png",
 			],
 		},
 		{
