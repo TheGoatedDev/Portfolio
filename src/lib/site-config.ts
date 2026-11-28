@@ -150,8 +150,28 @@ export const siteConfig = {
 			image: "/projects/hetzner-cloud-radar.png",
 		},
 		{
-			id: "nearirm",
+			id: "flexcloud",
 			number: "02",
+			title: "flexcloud",
+			year: "2026 — present",
+			role: "Founder and lead engineer",
+			problem:
+				"Developers and startups want managed open-source databases without hyperscaler pricing or running Kubernetes themselves.",
+			outcome:
+				"A self-serve cloud for managed Postgres: pick a plan and region, connect over TLS, restore to any point in time. Talos Kubernetes on Hetzner, provisioned with Pulumi and reconciled through Flux and CloudNativePG, with hourly billing capped monthly.",
+			stack: [
+				"TypeScript",
+				"TanStack Start",
+				"Hono",
+				"Kubernetes",
+				"CloudNativePG",
+				"Pulumi",
+				"Stripe",
+			],
+		},
+		{
+			id: "nearirm",
+			number: "03",
 			title: "NearIRM",
 			year: "2024 — present",
 			role: "Founder and lead engineer",
@@ -164,7 +184,7 @@ export const siteConfig = {
 		},
 		{
 			id: "powerportal",
-			number: "03",
+			number: "04",
 			title: "PowerPortal",
 			year: "2022 — 2023",
 			role: "Software engineer at Prolectric",
@@ -184,7 +204,7 @@ export const siteConfig = {
 		},
 		{
 			id: "webdashy",
-			number: "04",
+			number: "05",
 			title: "Webdashy",
 			year: "2024",
 			role: "Personal project",
@@ -197,7 +217,7 @@ export const siteConfig = {
 		},
 		{
 			id: "mirrorquay",
-			number: "05",
+			number: "06",
 			title: "MirrorQuay",
 			year: "2023 — 2024",
 			role: "Founder and engineer",
@@ -209,7 +229,7 @@ export const siteConfig = {
 		},
 		{
 			id: "bitproxy",
-			number: "06",
+			number: "07",
 			title: "BitProxy",
 			year: "2023",
 			role: "Founder and engineer",
