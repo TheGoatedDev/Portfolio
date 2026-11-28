@@ -152,7 +152,7 @@ export const siteConfig = {
 		{
 			id: "flexcloud",
 			number: "02",
-			title: "flexcloud",
+			title: "FlexCloud",
 			year: "2026 — present",
 			role: "Founder and lead engineer",
 			problem:
