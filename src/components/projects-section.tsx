@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import posthog from "posthog-js";
 
+import { ProjectGallery } from "@/components/project-gallery";
 import { type Project, siteConfig } from "@/lib/site-config";
 
 export function ProjectsSection() {
@@ -64,17 +64,14 @@ function HeroEntry({ project }: { project: Project }) {
 	return (
 		<article className="grid gap-10 md:grid-cols-12 md:gap-12 items-start">
 			<div className="md:col-span-5 lg:col-span-5 md:order-2">
-				{project.image ? (
-					<div className="relative aspect-[5/4] overflow-hidden rounded-md bg-surface-lift border border-border/60">
-						<Image
-							src={project.image}
-							alt={`${project.title} screenshot`}
-							fill
-							sizes="(min-width: 768px) 40vw, 100vw"
-							className="object-cover"
-							priority
-						/>
-					</div>
+				{project.images?.length ? (
+					<ProjectGallery
+						images={project.images}
+						title={project.title}
+						className="aspect-[5/4]"
+						sizes="(min-width: 768px) 40vw, 100vw"
+						priority
+					/>
 				) : null}
 			</div>
 
@@ -115,6 +112,16 @@ function TextEntry({ project }: { project: Project }) {
 					</p>
 					<EntryMeta project={project} />
 					<EntryLinks project={project} className="mt-5" />
+					{project.images?.length ? (
+						<div className="mt-8">
+							<ProjectGallery
+								images={project.images}
+								title={project.title}
+								className="aspect-[16/10]"
+								sizes="(min-width: 768px) 65ch, 100vw"
+							/>
+						</div>
+					) : null}
 				</div>
 			</div>
 		</article>
