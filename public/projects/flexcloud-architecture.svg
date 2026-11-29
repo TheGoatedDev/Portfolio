@@ -23,7 +23,7 @@
 	<rect width="1600" height="1000" fill="#fcf7f8"/>
 
 	<text x="60" y="84" font-size="40" font-weight="700" fill="#1a1620">FlexCloud architecture</text>
-	<text x="60" y="122" class="s">Managed Postgres on Talos Kubernetes, Hetzner Cloud</text>
+	<text x="60" y="122" class="s">Managed Postgres on Talos Kubernetes, multi-cloud</text>
 
 	<!-- Clients -->
 	<text x="60" y="196" class="cap">CLIENTS</text>
@@ -53,7 +53,7 @@
 
 	<!-- Cluster -->
 	<rect x="800" y="170" width="740" height="680" rx="22" fill="#f4ecf8" stroke="#7c4dcc" stroke-width="2.5"/>
-	<text x="836" y="214" class="cap" fill="#7c4dcc" style="fill:#7c4dcc">HETZNER CLOUD · TALOS KUBERNETES</text>
+	<text x="836" y="214" class="cap" fill="#7c4dcc" style="fill:#7c4dcc">ANY CLOUD · TALOS KUBERNETES</text>
 
 	<rect class="box" x="836" y="244" width="270" height="96" rx="14"/>
 	<text x="862" y="286" class="t">Flux</text>
@@ -100,6 +100,6 @@
 	<!-- Pulumi -->
 	<rect x="800" y="890" width="740" height="70" rx="14" fill="#1a1620"/>
 	<text x="836" y="934" font-size="22" font-weight="600" fill="#fff">Pulumi</text>
-	<text x="940" y="934" font-size="19" fill="#c9bfd2">provisions Hetzner servers, network and Talos</text>
+	<text x="940" y="934" font-size="19" fill="#c9bfd2">provisions servers, network and Talos on Hetzner or any cloud</text>
 	<path class="ln" d="M1170 890 V854"/>
 </svg>
