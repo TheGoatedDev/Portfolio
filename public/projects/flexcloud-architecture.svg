@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+	<title>FlexCloud architecture</title>
+	<defs>
+		<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+			<path d="M0 0 10 5 0 10z" fill="#3a3340"/>
+		</marker>
+		<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+			<path d="M0 0 10 5 0 10z" fill="#7c4dcc"/>
+		</marker>
+		<style>
+			.box { fill: #fff; stroke: #d9cfe0; stroke-width: 2; }
+			.acc { fill: #7c4dcc; }
+			.t { font-size: 26px; font-weight: 600; fill: #1a1620; }
+			.s { font-size: 19px; fill: #6b6372; }
+			.lbl { font-size: 17px; fill: #6b6372; }
+			.cap { font-size: 16px; font-weight: 600; letter-spacing: 2.5px; fill: #8a8090; }
+			.ln { stroke: #3a3340; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+			.lp { stroke: #7c4dcc; stroke-width: 2.5; fill: none; marker-end: url(#p); }
+			.dash { stroke-dasharray: 8 7; }
+		</style>
+	</defs>
+
+	<rect width="1600" height="1000" fill="#fcf7f8"/>
+
+	<text x="60" y="84" font-size="40" font-weight="700" fill="#1a1620">FlexCloud architecture</text>
+	<text x="60" y="122" class="s">Managed Postgres on Talos Kubernetes, Hetzner Cloud</text>
+
+	<!-- Clients -->
+	<text x="60" y="196" class="cap">CLIENTS</text>
+	<rect class="box" x="60" y="214" width="340" height="96" rx="14"/>
+	<text x="88" y="256" class="t">Browser</text>
+	<text x="88" y="286" class="s">Customer console</text>
+	<rect class="box" x="60" y="740" width="340" height="96" rx="14"/>
+	<text x="88" y="782" class="t">Customer app</text>
+	<text x="88" y="812" class="s">psql, drivers, ORMs</text>
+
+	<!-- Control plane -->
+	<text x="60" y="390" class="cap">CONTROL PLANE</text>
+	<rect class="box" x="60" y="408" width="340" height="96" rx="14"/>
+	<text x="88" y="450" class="t">Console</text>
+	<text x="88" y="480" class="s">TanStack Start</text>
+	<rect class="box" x="60" y="560" width="340" height="96" rx="14"/>
+	<text x="88" y="602" class="t">API</text>
+	<text x="88" y="632" class="s">Hono, TypeScript</text>
+
+	<rect class="box" x="480" y="560" width="250" height="96" rx="14"/>
+	<text x="506" y="602" class="t">Stripe</text>
+	<text x="506" y="632" class="s">Hourly, capped monthly</text>
+
+	<path class="ln" d="M330 310 V404"/>
+	<path class="ln" d="M330 504 V556"/>
+	<path class="ln" d="M400 608 H476"/>
+
+	<!-- Cluster -->
+	<rect x="800" y="170" width="740" height="680" rx="22" fill="#f4ecf8" stroke="#7c4dcc" stroke-width="2.5"/>
+	<text x="836" y="214" class="cap" fill="#7c4dcc" style="fill:#7c4dcc">HETZNER CLOUD · TALOS KUBERNETES</text>
+
+	<rect class="box" x="836" y="244" width="270" height="96" rx="14"/>
+	<text x="862" y="286" class="t">Flux</text>
+	<text x="862" y="316" class="s">GitOps reconcile</text>
+
+	<rect class="box" x="1204" y="244" width="300" height="96" rx="14"/>
+	<text x="1230" y="286" class="t">CloudNativePG</text>
+	<text x="1230" y="316" class="s">Postgres operator</text>
+
+	<rect class="box" x="836" y="420" width="668" height="200" rx="14"/>
+	<text x="862" y="462" class="t">Postgres clusters</text>
+	<text x="862" y="492" class="s">One per customer database</text>
+	<rect x="862" y="520" width="190" height="70" rx="10" class="acc"/>
+	<text x="957" y="563" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Primary</text>
+	<rect x="1090" y="520" width="190" height="70" rx="10" fill="#fff" stroke="#7c4dcc" stroke-width="2"/>
+	<text x="1185" y="563" font-size="20" font-weight="600" fill="#7c4dcc" text-anchor="middle">Replica</text>
+	<path class="lp dash" d="M1052 555 H1086"/>
+
+	<rect class="box" x="836" y="700" width="300" height="110" rx="14"/>
+	<text x="862" y="744" class="t">TLS endpoint</text>
+	<text x="862" y="774" class="s">Per-database port</text>
+
+	<rect class="box" x="1204" y="700" width="300" height="110" rx="14"/>
+	<text x="1230" y="744" class="t">Object storage</text>
+	<text x="1230" y="774" class="s">Base backups + WAL</text>
+
+	<!-- Cluster wiring -->
+	<path class="ln" d="M1106 292 H1200"/>
+	<text x="1153" y="278" class="lbl" text-anchor="middle">deploys</text>
+	<path class="ln" d="M1354 340 V416"/>
+	<text x="1366" y="384" class="lbl">manages</text>
+	<path class="ln" d="M986 700 V624"/>
+	<path class="lp" d="M1354 620 V696"/>
+	<text x="1366" y="664" class="lbl">archives, PITR</text>
+
+	<!-- API to cluster -->
+	<path class="ln" d="M400 584 H460 Q470 584 470 574 V480 Q470 470 480 470 H832"/>
+	<text x="500" y="458" class="lbl">create, resize, restore</text>
+
+	<!-- Customer app to endpoint -->
+	<path class="lp" d="M400 788 H832"/>
+	<text x="616" y="776" class="lbl" text-anchor="middle">Postgres over TLS</text>
+
+	<!-- Pulumi -->
+	<rect x="800" y="890" width="740" height="70" rx="14" fill="#1a1620"/>
+	<text x="836" y="934" font-size="22" font-weight="600" fill="#fff">Pulumi</text>
+	<text x="940" y="934" font-size="19" fill="#c9bfd2">provisions Hetzner servers, network and Talos</text>
+	<path class="ln" d="M1170 890 V854"/>
+</svg>

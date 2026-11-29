@@ -171,6 +171,7 @@ export const siteConfig = {
 			images: [
 				"/projects/flexcloud-database.png",
 				"/projects/flexcloud-databases.png",
+				"/projects/flexcloud-architecture.svg",
 			],
 		},
 		{
