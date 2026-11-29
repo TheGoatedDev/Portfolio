@@ -43,17 +43,23 @@
 	<text x="88" y="602" class="t">API</text>
 	<text x="88" y="632" class="s">Hono, TypeScript</text>
 
-	<rect class="box" x="480" y="560" width="250" height="96" rx="14"/>
-	<text x="506" y="602" class="t">Stripe</text>
-	<text x="506" y="632" class="s">Hourly, capped monthly</text>
+	<rect class="box" x="480" y="366" width="250" height="102" rx="14"/>
+	<text x="506" y="410" class="t">Control DB</text>
+	<text x="506" y="440" class="s">Postgres, job queue</text>
 
+	<rect class="box" x="480" y="600" width="250" height="96" rx="14"/>
+	<text x="506" y="642" class="t">Stripe</text>
+	<text x="506" y="672" class="s">Hourly, capped monthly</text>
+
+	<path class="ln" d="M400 584 H595 V472"/>
+	<text x="420" y="530" class="lbl">desired state</text>
 	<path class="ln" d="M330 310 V404"/>
 	<path class="ln" d="M330 504 V556"/>
-	<path class="ln" d="M400 608 H476"/>
+	<path class="ln" d="M400 640 H476"/>
 
 	<!-- Cluster -->
 	<rect x="800" y="170" width="740" height="680" rx="22" fill="#f4ecf8" stroke="#7c4dcc" stroke-width="2.5"/>
-	<text x="836" y="214" class="cap" fill="#7c4dcc" style="fill:#7c4dcc">ANY CLOUD · TALOS KUBERNETES</text>
+	<text x="836" y="214" class="cap" style="fill:#7c4dcc">ANY CLOUD · TALOS KUBERNETES</text>
 
 	<rect class="box" x="836" y="244" width="270" height="96" rx="14"/>
 	<text x="862" y="286" class="t">Flux</text>
@@ -63,14 +69,18 @@
 	<text x="1230" y="286" class="t">CloudNativePG</text>
 	<text x="1230" y="316" class="s">Postgres operator</text>
 
-	<rect class="box" x="836" y="420" width="668" height="200" rx="14"/>
-	<text x="862" y="462" class="t">Postgres clusters</text>
-	<text x="862" y="492" class="s">One per customer database</text>
-	<rect x="862" y="520" width="190" height="70" rx="10" class="acc"/>
-	<text x="957" y="563" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Primary</text>
-	<rect x="1090" y="520" width="190" height="70" rx="10" fill="#fff" stroke="#7c4dcc" stroke-width="2"/>
-	<text x="1185" y="563" font-size="20" font-weight="600" fill="#7c4dcc" text-anchor="middle">Replica</text>
-	<path class="lp dash" d="M1052 555 H1086"/>
+	<rect x="836" y="358" width="300" height="100" rx="14" fill="#fff" stroke="#7c4dcc" stroke-width="2.5"/>
+	<text x="862" y="400" class="t">Reconciler</text>
+	<text x="862" y="430" class="s">Rows to Kubernetes</text>
+
+	<rect class="box" x="836" y="510" width="668" height="150" rx="14"/>
+	<text x="862" y="550" class="t">Postgres clusters</text>
+	<text x="862" y="580" class="s">One per customer database</text>
+	<rect x="1150" y="539" width="150" height="62" rx="10" class="acc"/>
+	<text x="1225" y="577" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">Primary</text>
+	<rect x="1330" y="539" width="150" height="62" rx="10" fill="#fff" stroke="#7c4dcc" stroke-width="2"/>
+	<text x="1405" y="577" font-size="20" font-weight="600" fill="#7c4dcc" text-anchor="middle">Replica</text>
+	<path class="lp dash" d="M1300 570 H1326"/>
 
 	<rect class="box" x="836" y="700" width="300" height="110" rx="14"/>
 	<text x="862" y="744" class="t">TLS endpoint</text>
@@ -83,15 +93,19 @@
 	<!-- Cluster wiring -->
 	<path class="ln" d="M1106 292 H1200"/>
 	<text x="1153" y="278" class="lbl" text-anchor="middle">deploys</text>
-	<path class="ln" d="M1354 340 V416"/>
-	<text x="1366" y="384" class="lbl">manages</text>
-	<path class="ln" d="M986 700 V624"/>
-	<path class="lp" d="M1354 620 V696"/>
-	<text x="1366" y="664" class="lbl">archives, PITR</text>
+	<path class="ln" d="M1354 340 V506"/>
+	<text x="1366" y="430" class="lbl">manages</text>
+	<path class="ln" d="M986 458 V506"/>
+	<text x="998" y="490" class="lbl">applies</text>
+	<path class="ln" d="M986 700 V664"/>
+	<path class="lp" d="M1354 660 V696"/>
+	<text x="1366" y="686" class="lbl">archives, PITR</text>
 
-	<!-- API to cluster -->
-	<path class="ln" d="M400 584 H460 Q470 584 470 574 V480 Q470 470 480 470 H832"/>
-	<text x="500" y="458" class="lbl">create, resize, restore</text>
+	<!-- Control DB to reconciler, reconciler to Stripe -->
+	<path class="ln" d="M730 408 H832"/>
+	<text x="765" y="396" class="lbl" text-anchor="middle">leases</text>
+	<path class="ln" d="M836 442 H770 V648 H734"/>
+	<text x="764" y="560" class="lbl" text-anchor="end">invoices</text>
 
 	<!-- Customer app to endpoint -->
 	<path class="lp" d="M400 788 H832"/>

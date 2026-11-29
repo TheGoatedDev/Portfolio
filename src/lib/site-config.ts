@@ -158,7 +158,7 @@ export const siteConfig = {
 			problem:
 				"Developers and startups want managed open-source databases without hyperscaler pricing or running Kubernetes themselves.",
 			outcome:
-				"A self-serve cloud for managed Postgres: pick a plan and region, connect over TLS, restore to any point in time. Multi-cloud by design: Talos Kubernetes provisioned with Pulumi on Hetzner or any other provider, reconciled through Flux and CloudNativePG, with hourly billing capped monthly.",
+				"A self-serve cloud for managed Postgres: pick a plan and region, connect over TLS, restore to any point in time. Multi-cloud by design: Talos Kubernetes provisioned with Pulumi on Hetzner or any other provider, deployed with Flux. A reconciler in each cluster turns the control plane's job queue into CloudNativePG databases and runs hourly billing capped monthly.",
 			stack: [
 				"TypeScript",
 				"TanStack Start",
