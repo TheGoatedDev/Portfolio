@@ -169,9 +169,9 @@ export const siteConfig = {
 				"Stripe",
 			],
 			images: [
+				"/projects/flexcloud-architecture.svg",
 				"/projects/flexcloud-database.png",
 				"/projects/flexcloud-databases.png",
-				"/projects/flexcloud-architecture.svg",
 			],
 		},
 		{
