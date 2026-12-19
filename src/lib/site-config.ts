@@ -175,8 +175,29 @@ export const siteConfig = {
 			],
 		},
 		{
-			id: "nearirm",
+			id: "propfirmcore",
 			number: "03",
+			title: "PropfirmCore",
+			year: "2026 — present",
+			role: "Founder and lead engineer",
+			problem:
+				"Prop trading firms rent SaaS platforms that hold their books, their traders, and their rule history.",
+			outcome:
+				"A self-hosted engine for running a prop firm: products with eval and funded phases, a rule engine that settles trading accounts from broker snapshots and fills over NATS, and admin-approved payouts. One stack per firm, on its own Postgres, with separate trader and admin apps.",
+			stack: [
+				"TypeScript",
+				"Hono",
+				"TanStack Router",
+				"PostgreSQL",
+				"Drizzle",
+				"NATS",
+				"OpenTelemetry",
+			],
+			githubUrl: "https://github.com/TheGoatedDev/PropfirmCore",
+		},
+		{
+			id: "nearirm",
+			number: "04",
 			title: "NearIRM",
 			year: "2024 — present",
 			role: "Founder and lead engineer",
@@ -189,7 +210,7 @@ export const siteConfig = {
 		},
 		{
 			id: "powerportal",
-			number: "04",
+			number: "05",
 			title: "PowerPortal",
 			year: "2022 — 2023",
 			role: "Software engineer at Prolectric",
@@ -209,7 +230,7 @@ export const siteConfig = {
 		},
 		{
 			id: "webdashy",
-			number: "05",
+			number: "06",
 			title: "Webdashy",
 			year: "2024",
 			role: "Personal project",
@@ -222,7 +243,7 @@ export const siteConfig = {
 		},
 		{
 			id: "mirrorquay",
-			number: "06",
+			number: "07",
 			title: "MirrorQuay",
 			year: "2023 — 2024",
 			role: "Founder and engineer",
@@ -234,7 +255,7 @@ export const siteConfig = {
 		},
 		{
 			id: "bitproxy",
-			number: "07",
+			number: "08",
 			title: "BitProxy",
 			year: "2023",
 			role: "Founder and engineer",
