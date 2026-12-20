@@ -193,6 +193,7 @@ export const siteConfig = {
 				"NATS",
 				"OpenTelemetry",
 			],
+			liveUrl: "https://propfirm.thegoated.dev/",
 			githubUrl: "https://github.com/TheGoatedDev/PropfirmCore",
 		},
 		{
